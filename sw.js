@@ -1,5 +1,5 @@
-const CACHE='ghreader-v13-references-20261216';
-const FILES=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
+const CACHE='ghreader-v14-fonts-20261216';
+const FILES=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./fonts/Vazirmatn.ttf','./fonts/Amiri.ttf','./fonts/Estedad.ttf','./fonts/NotoNaskhArabic.ttf','./fonts/Carlito.ttf','./fonts/Lora.ttf'];
 self.addEventListener('install',event=>event.waitUntil((async()=>{const cache=await caches.open(CACHE);await cache.addAll(FILES.map(path=>new Request(path,{cache:'reload'})));await self.skipWaiting();})()));
 self.addEventListener('activate',event=>event.waitUntil((async()=>{for(const key of await caches.keys())if(key.startsWith('ghreader-')&&key!==CACHE)await caches.delete(key);await self.clients.claim();})()));
 self.addEventListener('message',event=>{if(event.data==='SKIP_WAITING')self.skipWaiting();});
